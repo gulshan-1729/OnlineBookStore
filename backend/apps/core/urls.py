@@ -2,6 +2,7 @@ from django.urls import include, path
 
 from apps.core.views import health
 from apps.orders.views import AdminOrderStatusListAPIView
+from apps.reports.views import AdminDashboardAPIView
 
 app_name = "core"
 
@@ -17,5 +18,6 @@ urlpatterns = [
     path("admin/orders/", include("apps.orders.admin_urls")),
     path("admin/stock/", include("apps.inventory.urls")),
     path("admin/order-statuses/", AdminOrderStatusListAPIView.as_view(), name="order-statuses"),
+    path("admin/dashboard/", AdminDashboardAPIView.as_view(), name="admin-dashboard"),
     path("admin/reports/", include("apps.reports.urls")),
 ]

@@ -24,6 +24,7 @@ ADMIN_STOCK_URL = "/api/v1/admin/stock/"
 ADMIN_ORDERS_URL = "/api/v1/admin/orders/"
 ADMIN_REPORTS_URL = "/api/v1/admin/reports/top-selling/"
 ADMIN_STATUSES_URL = "/api/v1/admin/order-statuses/"
+ADMIN_DASHBOARD_URL = "/api/v1/admin/dashboard/"
 
 
 def client_for(user):
@@ -66,6 +67,7 @@ def make_order(user, order_number, status):
         ("get", ADMIN_ORDERS_URL),
         ("get", ADMIN_REPORTS_URL),
         ("get", ADMIN_STATUSES_URL),
+        ("get", ADMIN_DASHBOARD_URL),
     ],
 )
 def test_anonymous_gets_401_on_protected_endpoints(api_client, method, path):
@@ -87,6 +89,7 @@ def test_anonymous_gets_401_on_protected_endpoints(api_client, method, path):
         ("patch", ADMIN_ORDERS_URL + "1/payment/"),
         ("get", ADMIN_REPORTS_URL),
         ("get", ADMIN_STATUSES_URL),
+        ("get", ADMIN_DASHBOARD_URL),
     ],
 )
 def test_customer_gets_403_on_admin_endpoints(auth_client, method, path):
@@ -116,6 +119,7 @@ def test_admin_can_use_admin_collection_endpoints(admin_client):
     assert admin_client.get(ADMIN_ORDERS_URL).status_code == status.HTTP_200_OK
     assert admin_client.get(ADMIN_REPORTS_URL).status_code == status.HTTP_200_OK
     assert admin_client.get(ADMIN_STATUSES_URL).status_code == status.HTTP_200_OK
+    assert admin_client.get(ADMIN_DASHBOARD_URL).status_code == status.HTTP_200_OK
 
 
 def test_admin_can_create_genre(admin_client):
