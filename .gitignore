@@ -1,0 +1,30 @@
+# Local secrets and environment files (any directory)
+.env
+.env.*
+# Keep example/template environment files committable
+!.env.example
+!.env.*.example
+!*.env.example
+!.env.sample
+!.env.template
+!.env.dist
+
+# Python
+.venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+backend/media/
+backend/staticfiles/
+*.sqlite3
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+
+# Local tooling / scratch
+.mysql-dev/
+*.log
